@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.0 (2026-12-02)
+
+### Added
+
+- The Verdigris Spool runs in a Durable Object on the Worker (#76).
+- The Verdigris Worker connects to the Grid Hub (federation) (#80).
+
+### Fixed
+
+- The transport releases a player name when a client drops without a close frame (#64).
+- The compose file binds the published port to host loopback.
+- `DEFAULT_WORLD_URL` no longer points at the retired verdigris host (#70).
+- Hub registration is skipped when `WORLD_URL` is unset (#75).
+- The coverage job runs the real test suite (fc#2279, #71).
+
 ## v0.1.6
 
 ### Security (K3 wave 5)
