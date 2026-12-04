@@ -1,3 +1,8 @@
 """A Hollow Grid world server, in Python."""
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("hollow-grid-py")
+except PackageNotFoundError:  # not installed (for example the Python Worker)
+    __version__ = "0+unknown"

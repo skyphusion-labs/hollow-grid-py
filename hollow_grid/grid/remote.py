@@ -8,6 +8,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from hollow_grid import __version__
 from hollow_grid.grid.local_hub import (
     Cast,
     CharSheet,
@@ -21,6 +22,7 @@ from hollow_grid.grid.local_hub import (
 )
 
 _RPC_TIMEOUT_SEC = 2
+USER_AGENT = "hollow-grid-py/" + __version__
 
 
 class GridHubError(Exception):
@@ -66,7 +68,7 @@ class RemoteHub:
             method="POST",
             headers={
                 "Content-Type": "application/json",
-                "User-Agent": "hollow-grid-py/0.1.0",
+                "User-Agent": USER_AGENT,
             },
         )
         if self.token:
